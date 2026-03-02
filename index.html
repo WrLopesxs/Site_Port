@@ -1,0 +1,1330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Wender Lopes | Portfólio - Sistema de Qualidade Industrial</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Font Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* ========== VARIÁVEIS DE COR ========== */
+        :root {
+            --toyota-red: #EB0A1E;
+            --toyota-red-bright: #FF1A2E;
+            --toyota-red-dark: #C4081A;
+            --text-primary: #0A0F1C;
+            --text-secondary: #1E293B;
+            --text-muted: #475569;
+            --bg-primary: #FFFFFF;
+            --bg-secondary: #F8FAFC;
+            --bg-card: #FFFFFF;
+            --border-color: #E2E8F0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --overlay-bg: rgba(0, 0, 0, 0.95);
+        }
+        
+        .dark {
+            --text-primary: #F8FAFC;
+            --text-secondary: #CBD5E1;
+            --text-muted: #94A3B8;
+            --bg-primary: #0F172A;
+            --bg-secondary: #1E293B;
+            --bg-card: #1E293B;
+            --border-color: #334155;
+            --shadow-color: rgba(0, 0, 0, 0.5);
+            --overlay-bg: rgba(0, 0, 0, 0.98);
+        }
+        
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            overflow-x: hidden;
+        }
+        
+        /* ========== ANIMAÇÕES ========== */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(235, 10, 30, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(235, 10, 30, 0.5); }
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .animate-glow {
+            animation: glow 3s ease-in-out infinite;
+        }
+        
+        /* ========== COMPONENTES ========== */
+        .project-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 30px 60px -15px rgba(235, 10, 30, 0.4);
+            border-color: var(--toyota-red);
+        }
+        
+        .project-card .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding-bottom: 2rem;
+        }
+        
+        .project-card:hover .card-overlay,
+        .project-card:active .card-overlay {
+            opacity: 1;
+        }
+        
+        .card-overlay span {
+            background: rgba(235, 10, 30, 0.9);
+            backdrop-filter: blur(8px);
+            color: white;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 9999px;
+            border: 1px solid rgba(255,255,255,0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+        
+        .project-card:hover .card-overlay span,
+        .project-card:active .card-overlay span {
+            transform: translateY(0);
+        }
+        
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .feature-card:hover {
+            border-color: var(--toyota-red);
+            box-shadow: 0 25px 50px -12px rgba(235, 10, 30, 0.3);
+            transform: translateY(-4px);
+        }
+        
+        .feature-icon {
+            background: rgba(235, 10, 30, 0.1);
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .feature-icon i {
+            color: var(--toyota-red);
+            font-size: 2rem;
+        }
+        
+        .btn-primary {
+            background: var(--toyota-red);
+            color: white;
+            font-weight: 700;
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            box-shadow: 0 10px 25px -5px rgba(235, 10, 30, 0.4);
+            border: 2px solid transparent;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: fit-content;
+        }
+        
+        .btn-primary:hover,
+        .btn-primary:active {
+            background: var(--toyota-red-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 20px 30px -8px rgba(235, 10, 30, 0.6);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 700;
+            padding: 0.875rem 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+            border: 2px solid var(--border-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: fit-content;
+        }
+        
+        .btn-outline:hover,
+        .btn-outline:active {
+            border-color: var(--toyota-red);
+            color: var(--toyota-red);
+            transform: translateY(-2px);
+            background: rgba(235, 10, 30, 0.05);
+        }
+        
+        .status-badge {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 0.5rem 1.25rem;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0.25rem;
+            color: white !important;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .stat-label {
+            font-weight: 600;
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9) !important;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #EB0A1E 0%, #FF4D4D 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 900;
+        }
+        
+        .nav-link {
+            color: var(--text-secondary);
+            font-weight: 600;
+            transition: color 0.2s ease;
+            position: relative;
+            padding: 0.5rem 0;
+            cursor: pointer;
+        }
+        
+        .nav-link:hover,
+        .nav-link:active {
+            color: var(--toyota-red);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background: var(--toyota-red);
+            transition: width 0.2s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.is-active {
+            color: var(--toyota-red);
+        }
+
+        .nav-link.is-active::after {
+            width: 100%;
+        }
+
+        .mobile-menu-item.is-active {
+            border-color: var(--toyota-red);
+            background: rgba(235, 10, 30, 0.08);
+            color: var(--toyota-red);
+        }
+
+        /* ========== EFEITOS DE CLICK ========== */
+        @keyframes navClickPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.94); }
+            100% { transform: scale(1); }
+        }
+
+        .nav-link-clicked {
+            animation: navClickPulse 0.25s ease-out;
+        }
+
+        @keyframes sectionFlash {
+            0% { 
+                box-shadow: 0 0 0 0 rgba(235, 10, 30, 0.4);
+                background-color: rgba(235, 10, 30, 0.05);
+            }
+            70% { 
+                box-shadow: 0 0 0 24px rgba(235, 10, 30, 0);
+                background-color: rgba(235, 10, 30, 0.02);
+            }
+            100% { 
+                box-shadow: 0 0 0 0 rgba(235, 10, 30, 0);
+                background-color: transparent;
+            }
+        }
+
+        .section-focus {
+            animation: sectionFlash 0.7s ease-out;
+            transition: background-color 0.3s ease;
+        }
+
+        @keyframes revealFromBottom {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(25px);
+            transition: opacity 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                        transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .reveal-on-scroll.reveal-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animações mais suaves para quem prefere movimento reduzido */
+        @media (prefers-reduced-motion: reduce) {
+            .nav-link-clicked,
+            .section-focus,
+            .reveal-on-scroll {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+                opacity: 1 !important;
+            }
+        }
+        
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #EB0A1E, #FF4D4D, #FFB800);
+            z-index: 10001;
+            transition: width 0.1s ease;
+            box-shadow: 0 0 20px rgba(235, 10, 30, 0.5);
+        }
+        
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+        
+        .testimonial-card:hover,
+        .testimonial-card:active {
+            transform: scale(1.02);
+            border-color: var(--toyota-red);
+        }
+        
+        /* ========== MENU MOBILE ========== */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            max-width: 320px;
+            height: 100vh;
+            background: var(--bg-primary);
+            border-right: 2px solid var(--border-color);
+            z-index: 10000;
+            transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.2);
+            padding: 2rem 1.5rem;
+            overflow-y: auto;
+        }
+        
+        .mobile-menu.active {
+            left: 0;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: none;
+        }
+        
+        .mobile-menu-overlay.active {
+            display: block;
+        }
+        
+        .mobile-menu-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .mobile-menu-close {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .mobile-menu-close:hover,
+        .mobile-menu-close:active {
+            background: var(--toyota-red);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .mobile-menu-item {
+            display: block;
+            padding: 1rem 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            border-bottom: 1px solid var(--border-color);
+            transition: all 0.2s ease;
+        }
+        
+        .mobile-menu-item:hover,
+        .mobile-menu-item:active {
+            color: var(--toyota-red);
+            padding-left: 0.5rem;
+        }
+        
+        /* ========== MODAL ========== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--overlay-bg);
+            z-index: 100000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            max-width: min(95vw, 1200px);
+            max-height: 90vh;
+            position: relative;
+            animation: zoomIn 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content img {
+            max-width: 100%;
+            max-height: 90vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 1rem;
+            border: 4px solid white;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+        
+        .modal-close {
+            position: absolute;
+            top: -2rem;
+            right: -2rem;
+            background: white;
+            color: black;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: none;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 100001;
+        }
+        
+        .modal-close:hover,
+        .modal-close:active {
+            transform: scale(1.1);
+            background: var(--toyota-red);
+            color: white;
+        }
+        
+        @keyframes zoomIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* ========== SCROLLBAR ========== */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--toyota-red);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--toyota-red-dark);
+        }
+        
+        /* ========== UTILITÁRIOS MOBILE ========== */
+        @media (max-width: 768px) {
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            h1 {
+                font-size: 2.5rem !important;
+            }
+            
+            .gradient-text {
+                font-size: 2.5rem !important;
+            }
+            
+            .btn-primary, .btn-outline {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .modal-close {
+                top: -1.5rem;
+                right: 0;
+            }
+            
+            .project-card .card-overlay {
+                opacity: 1;
+                background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            }
+            
+            .card-overlay span {
+                transform: translateY(0);
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ==================== MODAL DE IMAGEM ==================== -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">×</button>
+            <img id="modalImage" src="" alt="Imagem ampliada" loading="lazy">
+        </div>
+    </div>
+
+    <!-- ==================== MENU MOBILE ==================== -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-header">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 bg-[#EB0A1E] rounded-xl flex items-center justify-center">
+                    <span class="text-white font-black text-lg">WL</span>
+                </div>
+                <span class="font-black">Menu</span>
+            </div>
+            <div class="mobile-menu-close" onclick="closeMobileMenu()">
+                <i class="ph-bold ph-x"></i>
+            </div>
+        </div>
+        
+        <a href="#projeto" class="mobile-menu-item" onclick="handleMobileNavClick(event, '#projeto')">
+            <i class="ph-bold ph-rocket mr-3"></i> Projeto
+        </a>
+        <a href="#funcionalidades" class="mobile-menu-item" onclick="handleMobileNavClick(event, '#funcionalidades')">
+            <i class="ph-bold ph-gear-six mr-3"></i> Funcionalidades
+        </a>
+        <a href="#resultados" class="mobile-menu-item" onclick="handleMobileNavClick(event, '#resultados')">
+            <i class="ph-bold ph-trend-up mr-3"></i> Resultados
+        </a>
+        <a href="#sobre" class="mobile-menu-item" onclick="handleMobileNavClick(event, '#sobre')">
+            <i class="ph-bold ph-user-circle mr-3"></i> Sobre
+        </a>
+        <a href="#contato" class="mobile-menu-item" onclick="handleMobileNavClick(event, '#contato')">
+            <i class="ph-bold ph-whatsapp-logo mr-3"></i> Contato
+        </a>
+        
+        <div class="mt-8 pt-6 border-t border-[var(--border-color)]">
+            <button onclick="toggleDarkMode(); closeMobileMenu()" class="w-full py-3 px-4 bg-[var(--bg-secondary)] rounded-xl border border-[var(--border-color)] flex items-center justify-center gap-2 font-semibold">
+                <i class="ph-bold ph-moon" id="mobileThemeIcon"></i>
+                <span>Alternar tema</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== BARRA DE PROGRESSO ==================== -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- ==================== HEADER ==================== -->
+    <nav class="fixed top-0 w-full bg-[var(--bg-primary)]/95 backdrop-blur-md border-b border-[var(--border-color)] z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-[#EB0A1E] rounded-xl flex items-center justify-center shadow-lg">
+                        <span class="text-white font-black text-2xl">WL</span>
+                    </div>
+                    <span class="font-black text-[var(--text-primary)] text-xl hidden sm:block">Wender Lopes</span>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-8">
+                    <a href="#projeto" class="nav-link text-base font-semibold">Projeto</a>
+                    <a href="#funcionalidades" class="nav-link text-base font-semibold">Funcionalidades</a>
+                    <a href="#resultados" class="nav-link text-base font-semibold">Resultados</a>
+                    <a href="#sobre" class="nav-link text-base font-semibold">Sobre</a>
+                    <a href="#contato" class="nav-link text-base font-semibold">Contato</a>
+                </div>
+
+                <!-- Ações -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleDarkMode()" class="p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-primary)] hover:text-[#EB0A1E] transition-all hover:scale-110 hidden sm:block" title="Alternar tema">
+                        <i class="ph-bold ph-moon text-xl" id="themeIcon"></i>
+                    </button>
+                    
+                    <a href="#contato" class="hidden md:block btn-primary text-base">
+                        Vamos conversar
+                    </a>
+
+                    <button class="md:hidden p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border-color)] text-[var(--text-primary)]" onclick="openMobileMenu()">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section id="projeto" class="relative pt-32 sm:pt-40 pb-20 overflow-hidden">
+        <!-- Background melhorado -->
+        <div class="absolute inset-0 bg-gradient-to-br from-white via-gray-100 to-gray-200 dark:from-red-950/30 dark:via-[#0F172A] dark:to-blue-950/30"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Conteúdo da esquerda -->
+                <div>
+                    <div class="status-badge mb-6 sm:mb-8">
+                        <span class="w-3 h-3 bg-green-500 rounded-full animate-pulse"></span>
+                        <span class="text-sm sm:text-base">APRENDIZ DE ADM • 18 ANOS</span>
+                    </div>
+                    
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black text-[var(--text-primary)] leading-tight mb-6">
+                        Criei um sistema que a
+                        <span class="relative block mt-3">
+                            <span class="gradient-text text-4xl sm:text-5xl lg:text-6xl">
+                                Toyota
+                            </span>
+                            <span class="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#EB0A1E] to-[#FF4D4D] rounded-full"></span>
+                        </span>
+                        está usando
+                    </h1>
+                    
+                    <p class="text-lg sm:text-xl lg:text-2xl text-[var(--text-secondary)] mb-8 leading-relaxed max-w-xl"> 
+                        Um dashboard de monitoria em tempo real com o uso da amostragem automática e comunicação.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-6 sm:gap-8 mb-10">
+                        <div>
+                            <div class="stat-number">300+</div>
+                            <div class="stat-label">Linhas/dia</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">3</div>
+                            <div class="stat-label">Idiomas</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">6s</div>
+                            <div class="stat-label">Tempo real</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#demo" class="btn-primary text-base lg:text-lg w-full sm:w-auto text-center">
+                            Ver projeto completo
+                        </a>
+                        <a href="#demo" class="btn-outline text-base lg:text-lg w-full sm:w-auto text-center">
+                            <i class="ph-bold ph-play-circle text-xl"></i>
+                            Ver demonstração
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Imagem do sistema -->
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-[#EB0A1E] to-blue-500 rounded-3xl blur-3xl opacity-30 dark:opacity-50"></div>
+                    
+                    <div class="relative bg-[var(--bg-card)] rounded-2xl shadow-2xl overflow-hidden border-4 sm:border-8 border-[var(--bg-card)] animate-float">
+                        <div class="bg-[var(--bg-secondary)] px-3 sm:px-4 py-2 sm:py-3 flex items-center gap-2 border-b border-[var(--border-color)]">
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-2 h-2 sm:w-3 sm:h-3 bg-green-500 rounded-full"></div>
+                            <div class="flex-1 text-center text-xs sm:text-sm font-medium text-[var(--text-secondary)] truncate px-2">
+                                Toyota Quality Control • v1.7.0
+                            </div>
+                        </div>
+                        
+                        <img 
+                            src="img/img4.png" 
+                            alt="Dashboard do sistema ToyotaQC" 
+                            class="w-full cursor-pointer"
+                            onclick="openModal(this.src)"
+                            loading="lazy"
+                        >
+                        
+                        <div class="absolute -bottom-3 sm:-bottom-4 -right-3 sm:-right-4 bg-[#EB0A1E] text-white px-4 sm:px-6 py-2 sm:py-3 rounded-full font-bold shadow-xl animate-glow text-sm sm:text-lg">
+                            <i class="ph-fill ph-lightning mr-1 sm:mr-2"></i> Tempo real
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DEMONSTRAÇÃO ==================== -->
+    <section id="demo" class="py-16 sm:py-20 bg-[var(--bg-secondary)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="text-[#EB0A1E] font-black text-sm uppercase tracking-widest">Demonstração</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--text-primary)] mt-4 mb-4">Veja o sistema em ação</h2>
+                <p class="text-base sm:text-xl text-[var(--text-secondary)]">
+                    Interfaces reais rodando na linha de produção. Clique nas imagens para ampliar.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- Card 1 -->
+                <div class="project-card group" onclick="openModal(this.querySelector('img').src)">
+                    <div class="h-48 sm:h-56 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 relative overflow-hidden">
+                        <img 
+                            src="img/img1.png" 
+                            alt="Tela principal" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250?text=Dashboard+Principal'"
+                        >
+                        <div class="card-overlay">
+                            <span>Clique para ampliar</span>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="font-black text-[var(--text-primary)] text-lg sm:text-xl mb-2">Dashboard Principal</h3>
+                        <p class="text-sm sm:text-base text-[var(--text-secondary)]">KPIs, gráficos e tabela em tempo real</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="project-card group" onclick="openModal(this.querySelector('img').src)">
+                    <div class="h-48 sm:h-56 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 relative overflow-hidden">
+                        <img 
+                            src="img/img2.png" 
+                            alt="Gráfico Pareto" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250?text=Gráfico+Pareto'"
+                        >
+                        <div class="card-overlay">
+                            <span>Clique para ampliar</span>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="font-black text-[var(--text-primary)] text-lg sm:text-xl mb-2">Gráfico de Pareto</h3>
+                        <p class="text-sm sm:text-base text-[var(--text-secondary)]">Top defeitos com % acumulado</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="project-card group" onclick="openModal(this.querySelector('img').src)">
+                    <div class="h-48 sm:h-56 bg-gradient-to-br from-gray-200 to-gray-300 dark:from-gray-700 dark:to-gray-800 relative overflow-hidden">
+                        <img 
+                            src="img/img3.png" 
+                            alt="Área do reparo" 
+                            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                            loading="lazy"
+                            onerror="this.onerror=null; this.src='https://via.placeholder.com/400x250?text=Área+do+Reparo'"
+                        >
+                        <div class="card-overlay">
+                            <span>Clique para ampliar</span>
+                        </div>
+                    </div>
+                    <div class="p-4 sm:p-6">
+                        <h3 class="font-black text-[var(--text-primary)] text-lg sm:text-xl mb-2">Área do Reparo</h3>
+                        <p class="text-sm sm:text-base text-[var(--text-secondary)]">Monitoramento de ocupação em m²</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FUNCIONALIDADES ==================== -->
+    <section id="funcionalidades" class="py-16 sm:py-20 bg-[var(--bg-primary)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="text-[#EB0A1E] font-black text-sm uppercase tracking-widest">O que faz</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--text-primary)] mt-4 mb-4">Funcionalidades técnicas</h2>
+                <p class="text-base sm:text-xl text-[var(--text-secondary)]">
+                    JavaScript puro, Chart.js e Google Sheets
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Features -->
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-google-logo"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Google Sheets</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Integração direta com a planilha da fábrica. Atualização a cada 6 segundos.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-chart-bar"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Gráficos interativos</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Pareto, comparativo mensal/anual e status geral com Chart.js</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-translate"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Internacionalização</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Suporte completo a PT, EN e JP para equipes diversas.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-database"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Backup automático</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Sistema completo de backup com cache local e download JSON.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-map-trifold"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Cálculo de área</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Algoritmo que calcula ocupação do chão de fábrica baseado em empilhamento.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="ph-bold ph-moon-stars"></i>
+                    </div>
+                    <h3 class="font-black text-[var(--text-primary)] text-xl sm:text-2xl mb-3">Modo escuro/claro</h3>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">Interface adaptável para qualquer ambiente de trabalho.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SOBRE ==================== -->
+    <section id="sobre" class="py-16 sm:py-20 bg-[var(--bg-secondary)]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-[var(--bg-card)] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 border border-[var(--border-color)] shadow-2xl">
+                <div class="flex flex-col md:flex-row items-center gap-8 sm:gap-12">
+                    <div class="w-32 h-32 sm:w-48 sm:h-48 bg-gradient-to-br from-[#EB0A1E] to-[#FF4D4D] rounded-full flex items-center justify-center text-white text-4xl sm:text-7xl font-black shadow-2xl border-4 border-white dark:border-gray-800 flex-shrink-0">
+                        WL
+                    </div>
+                    
+                    <div class="flex-1 text-center md:text-left">
+                        <span class="text-[#EB0A1E] font-black text-sm uppercase tracking-widest">QUEM SOU</span>
+                        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--text-primary)] mt-2 mb-4 sm:mb-6">Wender Lopes</h2>
+                        <p class="text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed mb-4">
+                            Aprendiz de Administração na Toyota, 18 anos, Ensino Médio. 
+                            Desenvolvi este sistema em 1 mês com ajuda do pessoal do setor.
+                        </p>
+                        <p class="text-base sm:text-xl text-[var(--text-secondary)] leading-relaxed mb-6 sm:mb-8">
+                            Acredito que tecnologia deve resolver problemas reais. Este projeto nasceu da necessidade
+                            de acompanhar qualidade em tempo real, e hoje é usado diariamente na linha de produção.
+                        </p>
+                        
+                        <div class="flex flex-wrap gap-3 justify-center md:justify-start">
+                            <span class="px-3 sm:px-4 py-2 bg-[var(--bg-primary)] rounded-full border border-[var(--border-color)] text-[var(--text-primary)] font-semibold text-sm sm:text-base">
+                                <i class="ph-bold ph-map-pin text-[#EB0A1E] mr-1 sm:mr-2"></i>São Paulo
+                            </span>
+                            <span class="px-3 sm:px-4 py-2 bg-[var(--bg-primary)] rounded-full border border-[var(--border-color)] text-[var(--text-primary)] font-semibold text-sm sm:text-base">
+                                <i class="ph-bold ph-briefcase text-[#EB0A1E] mr-1 sm:mr-2"></i>Toyota
+                            </span>
+                            <span class="px-3 sm:px-4 py-2 bg-[var(--bg-primary)] rounded-full border border-[var(--border-color)] text-[var(--text-primary)] font-semibold text-sm sm:text-base">
+                                <i class="ph-bold ph-calendar text-[#EB0A1E] mr-1 sm:mr-2"></i>18 anos
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RESULTADOS ==================== -->
+    <section id="resultados" class="py-16 sm:py-20 bg-[var(--bg-primary)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
+                <span class="text-[#EB0A1E] font-black text-sm uppercase tracking-widest">Impacto real</span>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-[var(--text-primary)] mt-4 mb-4">O que mudou com o sistema</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+                <div class="text-center p-6 sm:p-8 bg-[var(--bg-secondary)] rounded-xl sm:rounded-2xl border border-[var(--border-color)] hover:scale-105 transition-transform">
+                    <div class="stat-number text-5xl sm:text-7xl">100%</div>
+                    <p class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">Informações em tempo real</p>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)]">Antes: planilhas 1x/dia</p>
+                </div>
+                
+                <div class="text-center p-6 sm:p-8 bg-[var(--bg-secondary)] rounded-xl sm:rounded-2xl border border-[var(--border-color)] hover:scale-105 transition-transform">
+                    <div class="stat-number text-5xl sm:text-7xl">3x</div>
+                    <p class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">Mais rápido</p>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)]">para encontrar defeitos</p>
+                </div>
+                
+                <div class="text-center p-6 sm:p-8 bg-[var(--bg-secondary)] rounded-xl sm:rounded-2xl border border-[var(--border-color)] hover:scale-105 transition-transform">
+                    <div class="stat-number text-5xl sm:text-7xl">0</div>
+                    <p class="text-xl sm:text-2xl font-bold text-[var(--text-primary)] mb-3">Custo de software</p>
+                    <p class="text-base sm:text-lg text-[var(--text-secondary)]">Feito com código aberto</p>
+                </div>
+            </div>
+            
+            <!-- Depoimentos -->
+            <div class="bg-[var(--bg-secondary)] p-6 sm:p-8 md:p-12 rounded-2xl sm:rounded-3xl border border-[var(--border-color)]">
+                <h3 class="text-2xl sm:text-3xl font-black text-[var(--text-primary)] mb-8 sm:mb-10 text-center">O que dizem no setor</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                    <div class="testimonial-card">
+                        <div class="flex items-center gap-1 mb-3 sm:mb-4">
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                        </div>
+                        <p class="text-base sm:text-xl text-[var(--text-primary)] italic mb-3 sm:mb-4">"Agora a gente vê o scrap na hora, não precisa esperar relatório do dia seguinte."</p>
+                        <p class="font-bold text-[#EB0A1E] text-base sm:text-lg">— Supervisor de Produção</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="flex items-center gap-1 mb-3 sm:mb-4">
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                            <i class="ph-fill ph-star text-yellow-400 text-xl sm:text-2xl"></i>
+                        </div>
+                        <p class="text-base sm:text-xl text-[var(--text-primary)] italic mb-3 sm:mb-4">"O cálculo de área ajudou a organizar o chão de fábrica. Sabemos exatamente onde colocar cada coisa."</p>
+                        <p class="font-bold text-[#EB0A1E] text-base sm:text-lg">— Líder de Turno</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TECNOLOGIAS ==================== -->
+    <section class="py-12 sm:py-16 bg-[var(--bg-secondary)] border-y border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-sm font-black text-[#EB0A1E] uppercase tracking-widest mb-8 sm:mb-10">Construído com</p>
+            <div class="flex flex-wrap justify-center items-center gap-6 sm:gap-12">
+                <div class="text-center">
+                    <i class="ph-bold ph-file-html text-4xl sm:text-6xl text-orange-500"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">HTML5</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph-bold ph-file-css text-4xl sm:text-6xl text-blue-500"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">CSS3</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph-bold ph-file-js text-4xl sm:text-6xl text-yellow-500"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">JavaScript</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph-bold ph-chart-line text-4xl sm:text-6xl text-red-500"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">Chart.js</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph-bold ph-google-logo text-4xl sm:text-6xl text-blue-500"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">Google Sheets</p>
+                </div>
+                <div class="text-center">
+                    <i class="ph-bold ph-github-logo text-4xl sm:text-6xl text-gray-800 dark:text-gray-200"></i>
+                    <p class="text-sm sm:text-base font-bold mt-2 sm:mt-3">Git</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTATO ==================== -->
+    <section id="contato" class="py-16 sm:py-20 bg-[var(--bg-primary)]">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-[#EB0A1E] to-[#FF4D4D] rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-12 text-white text-center shadow-2xl">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black mb-4 sm:mb-6">Vamos conversar?</h2>
+                <p class="text-white/90 text-lg sm:text-xl md:text-2xl mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed px-4">
+                    Quer um sistema igual para sua indústria? Vamos trocar uma ideia.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center mb-6 px-4">
+                    <a href="mailto:wender.lopes@email.com" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-white text-[#EB0A1E] font-black rounded-xl hover:bg-gray-100 transition-all transform hover:scale-105 text-base sm:text-lg shadow-xl flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-envelope"></i>
+                        <span class="truncate">wender.lopes@email.com</span>
+                    </a>
+                    
+                    <a href="#" class="w-full sm:w-auto px-6 sm:px-8 py-3 sm:py-4 bg-transparent border-2 border-white text-white font-black rounded-xl hover:bg-white/20 transition-all transform hover:scale-105 text-base sm:text-lg flex items-center justify-center gap-2">
+                        <i class="ph-bold ph-linkedin-logo"></i>
+                        LinkedIn
+                    </a>
+                </div>
+                
+                <div class="px-4">
+                    <a href="https://wa.me/5515992587986" class="text-white/90 hover:text-white text-lg sm:text-xl font-semibold flex items-center justify-center gap-2 sm:gap-3 transition-colors">
+                        <i class="ph-bold ph-whatsapp-logo text-2xl sm:text-3xl"></i>
+                        +55 15 99258-7986
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-[var(--bg-secondary)] text-[var(--text-primary)] py-6 sm:py-8 border-t border-[var(--border-color)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-8 h-8 sm:w-10 sm:h-10 bg-[#EB0A1E] rounded-xl flex items-center justify-center">
+                        <span class="font-black text-white text-sm sm:text-lg">WL</span>
+                    </div>
+                    <span class="text-sm sm:text-base text-[var(--text-secondary)]">© 2026 Wender Lopes. Todos os direitos reservados.</span>
+                </div>
+                
+                <div class="flex gap-4 sm:gap-6">
+                    <a href="#" class="text-[var(--text-secondary)] hover:text-[#EB0A1E] transition-colors text-xl sm:text-2xl">
+                        <i class="ph-bold ph-github-logo"></i>
+                    </a>
+                    <a href="#" class="text-[var(--text-secondary)] hover:text-[#EB0A1E] transition-colors text-xl sm:text-2xl">
+                        <i class="ph-bold ph-linkedin-logo"></i>
+                    </a>
+                    <a href="#" class="text-[var(--text-secondary)] hover:text-[#EB0A1E] transition-colors text-xl sm:text-2xl">
+                        <i class="ph-bold ph-envelope"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="mt-4 sm:mt-6 text-center text-xs sm:text-sm text-[var(--text-secondary)]">
+                <p>Desenvolvido com ❤️ e código limpo • Versão 1.7.0 do sistema original</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ========== ELEMENTOS ==========
+        const modal = document.getElementById('imageModal');
+        const modalImg = document.getElementById('modalImage');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        const themeIcon = document.getElementById('themeIcon');
+        const mobileThemeIcon = document.getElementById('mobileThemeIcon');
+
+        // ========== MODAL DE IMAGEM ==========
+        function openModal(src) {
+            modalImg.src = src;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Fechar modal com ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (modal.classList.contains('active')) {
+                    closeModal();
+                }
+                if (mobileMenu.classList.contains('active')) {
+                    closeMobileMenu();
+                }
+            }
+        });
+
+        // ========== MENU MOBILE ==========
+        function openMobileMenu() {
+            mobileMenu.classList.add('active');
+            mobileMenuOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.remove('active');
+            mobileMenuOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // ========== BARRA DE PROGRESSO ==========
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scrollProgress').style.width = scrolled + '%';
+        });
+
+        // ========== DARK MODE ==========
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+            const isDark = document.documentElement.classList.contains('dark');
+            
+            // Atualizar ícones
+            if (themeIcon) {
+                themeIcon.className = isDark ? 'ph-bold ph-sun text-xl' : 'ph-bold ph-moon text-xl';
+            }
+            if (mobileThemeIcon) {
+                mobileThemeIcon.className = isDark ? 'ph-bold ph-sun text-xl' : 'ph-bold ph-moon text-xl';
+            }
+            
+            // Salvar preferência
+            localStorage.setItem('darkMode', isDark ? 'dark' : 'light');
+        }
+
+        // Verificar preferência salva ou do sistema
+        const savedTheme = localStorage.getItem('darkMode');
+        if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            if (themeIcon) themeIcon.className = 'ph-bold ph-sun text-xl';
+            if (mobileThemeIcon) mobileThemeIcon.className = 'ph-bold ph-sun text-xl';
+        }
+
+        // ========== FUNÇÃO PARA OBTER OFFSET DO HEADER ==========
+        function getHeaderOffset() {
+            const header = document.querySelector('nav');
+            return header ? header.offsetHeight + 12 : 0;
+        }
+
+        // ========== FUNÇÃO PARA DESTACAR SEÇÃO ==========
+        function highlightSection(target) {
+            target.classList.remove('section-focus');
+            void target.offsetWidth; // Força reflow
+            target.classList.add('section-focus');
+            setTimeout(() => target.classList.remove('section-focus'), 700);
+        }
+
+        // ========== FUNÇÃO PARA NAVEGAR PARA SEÇÃO ==========
+        function navigateToSection(hash, clickedLink) {
+            if (!hash || hash === '#') return;
+            
+            const target = document.querySelector(hash);
+            if (!target) return;
+
+            // Efeito de clique no link
+            if (clickedLink) {
+                clickedLink.classList.remove('nav-link-clicked');
+                void clickedLink.offsetWidth;
+                clickedLink.classList.add('nav-link-clicked');
+                setTimeout(() => clickedLink.classList.remove('nav-link-clicked'), 300);
+            }
+
+            // Calcular posição considerando header fixo
+            const targetTop = target.getBoundingClientRect().top + window.pageYOffset - getHeaderOffset();
+            
+            // Rolagem suave
+            window.scrollTo({ 
+                top: targetTop, 
+                behavior: 'smooth' 
+            });
+
+            // Destacar seção após rolagem
+            setTimeout(() => {
+                highlightSection(target);
+            }, 500);
+        }
+
+        // ========== HANDLER PARA CLIQUE EM LINKS DO MENU MOBILE ==========
+        function handleMobileNavClick(event, hash) {
+            event.preventDefault();
+            closeMobileMenu();
+            setTimeout(() => {
+                navigateToSection(hash, event.target);
+            }, 300);
+        }
+
+        // ========== ADICIONAR EVENTOS A TODOS OS LINKS ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                // Ignorar links vazios ou apenas "#"
+                const hash = this.getAttribute('href');
+                if (!hash || hash === '#') return;
+                
+                e.preventDefault();
+                navigateToSection(hash, this);
+            });
+        });
+
+        // ========== ATUALIZAR LINK ATIVO DURANTE ROLAGEM ==========
+        function updateActiveNav() {
+            const sections = Array.from(document.querySelectorAll('section[id]'));
+            if (!sections.length) return;
+
+            const marker = window.scrollY + getHeaderOffset() + 10;
+            let currentId = sections[0].id;
+
+            sections.forEach(section => {
+                if (section.offsetTop <= marker) {
+                    currentId = section.id;
+                }
+            });
+
+            // Atualizar links desktop
+            document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+                const isCurrent = link.getAttribute('href') === '#' + currentId;
+                link.classList.toggle('is-active', isCurrent);
+            });
+
+            // Atualizar links mobile
+            document.querySelectorAll('.mobile-menu-item[href^="#"]').forEach(link => {
+                const isCurrent = link.getAttribute('href') === '#' + currentId;
+                link.classList.toggle('is-active', isCurrent);
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+        updateActiveNav();
+
+        // ========== INICIALIZAR REVEAL ON SCROLL ==========
+        function initScrollReveal() {
+            const revealElements = Array.from(document.querySelectorAll(
+                'section > div, .project-card, .feature-card, .testimonial-card, .grid > div'
+            ));
+
+            revealElements.forEach((el, index) => {
+                el.classList.add('reveal-on-scroll');
+                el.style.setProperty('--reveal-delay', `${(index % 8) * 50}ms`);
+            });
+
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('reveal-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { 
+                threshold: 0.15, 
+                rootMargin: '0px 0px -50px 0px' 
+            });
+
+            revealElements.forEach(el => revealObserver.observe(el));
+        }
+
+        // Iniciar quando o DOM estiver pronto
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initScrollReveal);
+        } else {
+            initScrollReveal();
+        }
+
+        // ========== OTIMIZAÇÃO PARA TOUCH ==========
+        document.addEventListener('touchstart', function() {}, {passive: true});
+    </script>
+</body>
+</html>
